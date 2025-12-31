@@ -4,10 +4,6 @@ public class Item {
     String name;
     int quantity;
 
-    Item() {
-
-    }
-
     Item(String name, int quantity) {
         this.name = name;
         this.quantity = quantity;
@@ -31,6 +27,6 @@ public class Item {
 
     @Override
     public String toString() {
-        return super.toString();
+        return name + " (quantity: " + quantity + ")";
     }
 }

@@ -6,3 +6,5 @@ This project displays the tools of how an inventory operates utilizing an ArrayL
 2. View item
 3. Update item quantity
 4. Delete item
+
+Menu looped interface
