@@ -11,38 +11,39 @@ public class InventoryApp {
     public static void main(String[] args) {
 
         while (true) {
+
+            printMenu(); // printing menu
+            String input = scanner.nextLine().trim();
+
+            int choice;
+
             try {
-                printMenu(); // printing menu
+                choice = Integer.parseInt(input); // grabbing user choice
+            } catch (NumberFormatException e) {
+                System.out.println("Must enter a number 1-5.");
+                continue;
+            }
 
-                int choice = scanner.nextInt(); // grabbing user choice
-                scanner.nextLine(); // calling method to inventory menu
+            if (choice < 1 || choice > 5) {
+                System.out.println("Enter choice 1-5.");
+            }
 
-                if (choice > 5 || choice < 1) {
-                    System.out.println("Enter a choice 1-5.");
-                }
-
-                switch (choice) {
-                    case 1:
-                        addItem();
-                        break;
-                    case 2:
-                        viewItems();
-                        break;
-                    case 3:
-                        updateItemQuantity();
-                        break;
-                    case 4:
-                        deleteItem();
-                        break;
-                    case 5:
-                        System.out.println("Shutting down...");
-                        return;
-                }
-
-
-            } catch (InputMismatchException e) {
-                System.out.println("Must enter a choice 1-5.");
-                scanner.next();
+            switch (choice) {
+                case 1:
+                    addItem();
+                    break;
+                case 2:
+                    viewItems();
+                    break;
+                case 3:
+                    updateItemQuantity();
+                    break;
+                case 4:
+                    deleteItem();
+                    break;
+                case 5:
+                    System.out.println("Shutting down...");
+                    return;
             }
         }
     }
@@ -64,37 +65,37 @@ public class InventoryApp {
 
     public static void addItem() {
         System.out.print("\nEnter item to add (or type q to cancel): ");
-        String name = scanner.next();
+        String name = scanner.nextLine();
 
         if (name.equalsIgnoreCase("q")) {
             System.out.println("Cancelled.");
             return;
         }
 
-        boolean valid = false;
+        int quantity;
 
-        while (!valid) {
+        while (true) {
+            System.out.print("Quantity to add: ");
+            String quantityLine = scanner.nextLine();
+
             try {
-                System.out.print("Quantity to add: ");
-                int quantity = scanner.nextInt();
-
-                if (quantity < 1) {
-                    System.out.println("Quantity must be above 0.");
-
-                } else {
-                    scanner.nextLine();
-                    valid = true;
-
-                    Item item = new Item(name, quantity);
-                    inventory.add(item);
-
-                    System.out.println("Item added.");
-                }
-
-            } catch (InputMismatchException e) {
+                quantity = Integer.parseInt(quantityLine);
+            } catch (NumberFormatException e) {
                 System.out.println("Must input an integer.");
-                scanner.next();
+                continue;
             }
+
+            if (quantity < 1) {
+                System.out.println("Quantity must be above 0.");
+                continue;
+            }
+
+            Item item = new Item(name, quantity);
+            inventory.add(item);
+
+            System.out.println("Item added.");
+
+            return;
         }
     }
 
@@ -148,6 +149,7 @@ public class InventoryApp {
 
             if (index < 1 || index > inventory.size()) {
                 System.out.println("Item number does not exist.");
+                System.out.println("Must enter a valid item number.");
                 continue;
             }
 
@@ -199,38 +201,36 @@ public class InventoryApp {
         int number;
 
         while (!isValid) {
-            try {
-                viewItems();
 
-                if (inventory.isEmpty()) {
-                    return;
-                }
+            viewItems();
 
-                System.out.println("Enter item number to delete (or type q to cancel): ");
-                String item = scanner.nextLine();
+            if (inventory.isEmpty()) {
+                return;
+            }
 
-                if (item.equalsIgnoreCase("q")) {
-                    System.out.println("Cancelled.");
-                    return;
-                }
+            System.out.print("\nEnter item number to delete (or type q to cancel): ");
+            String item = scanner.nextLine();
 
-                number = Integer.parseInt(item);
-                if (number < 1 || number > inventory.size()) {
-                    System.out.println("Enter a correct item number.");
-                } else {
-                    Item deleteNumber = inventory.get(number - 1);
-                    inventory.remove(deleteNumber);
-                    System.out.println("Item deleted.");
-                    isValid = true;
-                }
+            if (item.equalsIgnoreCase("q")) {
+                System.out.println("Cancelled.");
+                return;
+            }
 
-            } catch (InputMismatchException e) {
-                System.out.println("Enter a correct item number.");
-                scanner.next();
+            number = Integer.parseInt(item);
+            if (number < 1 || number > inventory.size()) {
+                System.out.println("Item does not exist.");
+                System.out.println("Must enter a correct item number.");
+            } else {
+                Item deleteNumber = inventory.get(number - 1);
+                inventory.remove(deleteNumber);
+                System.out.println("Item deleted.");
+                isValid = true;
             }
         }
     }
 }
+
+
 
 
 
